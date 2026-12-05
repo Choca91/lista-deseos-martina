@@ -170,8 +170,6 @@ pre{white-space:pre-wrap;background:light-dark(#fbf5e8,#132019);border-radius:12
     <h3 id="sendT">¡Tu carta va en camino!</h3>
     <p id="sendMsg">Los duendes ya la llevaron al Polo Norte. Santa la leerá muy pronto.</p>
     <pre id="preview"></pre>
-    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Enviar también por WhatsApp</a>
-    <a class="btn ml" id="mlBtn" href="#">Enviar también por correo</a>
     <button class="btn cl" id="closeSend" type="button">Listo</button>
   </div>
 </div>
@@ -228,10 +226,7 @@ pre{white-space:pre-wrap;background:light-dark(#fbf5e8,#132019);border-radius:12
     <p class="saved" id="saved" role="status"></p>
     <div class="card">
       <h4>Ajustes de la fábrica</h4>
-      <p class="note">Al enviar, Martina también podrá mandar su carta a este WhatsApp o correo.</p>
       <div class="cfg">
-        <div><label class="l" for="cfgWa">WhatsApp de papá o mamá</label><input type="tel" id="cfgWa" placeholder="+56 9 1234 5678" inputmode="tel"></div>
-        <div><label class="l" for="cfgMail">Correo de papá o mamá</label><input type="email" id="cfgMail" placeholder="nombre@correo.cl"></div>
         <div><label class="l" for="cfgPin">Clave del modo Santa</label><input type="text" id="cfgPin" maxlength="12" inputmode="numeric"></div>
       </div>
       <button class="btn wa" id="saveCfg" type="button">Guardar ajustes</button>
@@ -255,7 +250,7 @@ const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){r
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 let st=lsGet(LS,{wishes:[],hist:[],carta:''});
-let cfg=lsGet(LSC,{wa:'',mail:'',pin:'1225'});
+let cfg=lsGet(LSC,{pin:'1225'});
 let db=null,refL=null,refC=null,canWrite=true;
 
 // nieve
@@ -327,12 +322,7 @@ $('send').addEventListener('click',()=>{
   st.hist.push({d:d.toLocaleDateString('es-CL',{day:'numeric',month:'long'})+' '+d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),n:st.wishes.length,at:d.getTime()});
   if(st.hist.length>30)st.hist=st.hist.slice(-30);
   persist();render();
-  $('sendMsg').textContent=refL?'Los duendes ya la llevaron al Polo Norte. Santa la leerá muy pronto.':'Tu carta quedó guardada. Mándala por WhatsApp o correo para que llegue a Santa.';
-  const num=(cfg.wa||'').replace(/\D/g,'');
-  $('waBtn').href=`https://wa.me/${num}?text=${encodeURIComponent(txt)}`;
-  $('waBtn').hidden=!!refL&&!num;
-  $('mlBtn').href=`mailto:${encodeURIComponent(cfg.mail||'')}?subject=${encodeURIComponent('Lista de deseos de Martina 🎅')}&body=${encodeURIComponent(txt)}`;
-  $('mlBtn').hidden=!cfg.mail;
+  $('sendMsg').textContent=refL?'Los duendes ya la llevaron al Polo Norte. Santa la leerá muy pronto.':'Tu carta quedó guardada. Santa la leerá muy pronto.';
   const sl=document.querySelector('.sleigh svg');sl.style.animation='none';void sl.offsetWidth;sl.style.animation='';
   $('ovSend').hidden=false;
 });
@@ -353,7 +343,7 @@ $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
 $('pinNo').addEventListener('click',()=>$('ovPin').hidden=true);
 
 let santaDirty=false;
-function openSanta(){santaDirty=false;renderSanta();$('cfgWa').value=cfg.wa||'';$('cfgMail').value=cfg.mail||'';$('cfgPin').value=cfg.pin||'1225';$('saved').textContent='';$('santa').hidden=false;$('santa').scrollTop=0}
+function openSanta(){santaDirty=false;renderSanta();$('cfgPin').value=cfg.pin||'1225';$('saved').textContent='';$('santa').hidden=false;$('santa').scrollTop=0}
 function renderSanta(){
   const last=st.hist[st.hist.length-1];
   $('sinfo').textContent=(last?`Última carta recibida: ${last.d}. `:'Martina todavía no ha apretado "Enviar a Santa". ')+`${st.wishes.length} ${st.wishes.length===1?'deseo':'deseos'} en la lista.`+(refL?'':' (Guardado solo en este dispositivo.)');
@@ -388,7 +378,7 @@ $('saveSanta').addEventListener('click',async()=>{
   $('saved').textContent='¡Listo! Martina ya puede ver las respuestas de Santa.';
 });
 $('saveCfg').addEventListener('click',async()=>{
-  cfg={wa:$('cfgWa').value.trim(),mail:$('cfgMail').value.trim(),pin:$('cfgPin').value.trim()||'1225'};
+  cfg={pin:$('cfgPin').value.trim()||'1225'};
   await persistCfg();$('saved').textContent='Ajustes guardados.';
 });
 $('exitSanta').addEventListener('click',()=>{$('santa').hidden=true;santaDirty=false;render()});
@@ -410,7 +400,7 @@ render();
     else if(first&&!s.metadata.fromCache&&st.wishes.length){persist()}
     if(!s.metadata.fromCache)first=false;
   },()=>{clearTimeout(timer);$('sync').textContent='Sin conexión con el Polo Norte: se guarda en este dispositivo.'});
-  refC.onSnapshot(s=>{if(s.exists){const d=s.data();cfg={wa:String(d.wa||''),mail:String(d.mail||''),pin:String(d.pin||'1225')};lsSet(LSC,cfg)}},()=>{});
+  refC.onSnapshot(s=>{if(s.exists){const d=s.data();cfg={pin:String(d.pin||'1225')};lsSet(LSC,cfg)}},()=>{});
 })();
 }
 </script>
