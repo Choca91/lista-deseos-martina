@@ -8,15 +8,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: alegre, cálida, infantil pero ordenada
-   IDEA: una carta a Santa escrita en papel nevado, sellada con lacre rojo
-   PICTURE: logo de estrella y adorno + la lista misma como carta
+   IDEA: una carta a Santa en papel nevado; Santa responde con sellos de su fábrica
+   PICTURE: logo de estrella y adornos + la carta misma
    COLOUR and TYPE: rojo navidad, verde pino, dorado; Mountains of Christmas + Nunito
-   LAYOUT: logo arriba, carta al centro (una columna), botón grande Enviar a Santa */
-:root{color-scheme:light dark;--red:#c8102e;--red2:#8e0b20;--pine:#0f5a35;--pine2:#093d24;--gold:#f2c14e;--paper:light-dark(#fffdf7,#1d2a22);--ink:light-dark(#2a1a12,#f6efe2);--muted:light-dark(#6b5a4e,#c9bfae);--line:light-dark(#efe3cf,#2f4237)}
+   LAYOUT: logo arriba, carta al centro, botón grande Enviar a Santa; modo Santa a pantalla completa */
+:root{color-scheme:light dark;--red:#c8102e;--red2:#8e0b20;--pine:#0f5a35;--pine2:#093d24;--gold:#f2c14e;--paper:light-dark(#fffdf7,#1d2a22);--ink:light-dark(#2a1a12,#f6efe2);--muted:light-dark(#6b5a4e,#c9bfae);--line:light-dark(#efe3cf,#2f4237);--redt:light-dark(#c8102e,#ff6b7e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse at top,#16784a 0%,var(--pine) 40%,var(--pine2) 100%)}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,14 +29,13 @@ button{cursor:pointer}
 #snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
 @keyframes fall{to{transform:translate(var(--x),105vh)}}
 .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:24px 16px 60px}
-.top{display:flex;justify-content:flex-end}
-.gear{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
 header{text-align:center;color:#fff;margin:4px 0 18px}
 header svg{width:min(100%,460px);height:auto;display:block;margin:0 auto}
+#star{cursor:default;-webkit-tap-highlight-color:transparent}
+.sync{color:#fff;opacity:.75;font-size:13px;text-align:center;margin:0 0 10px;min-height:1em}
 </style>
 <div id="snow" aria-hidden="true"></div>
 <div class="wrap">
-<div class="top"><button class="gear" id="openCfg">Ajustes para papá o mamá</button></div>
 
 <header>
 <svg viewBox="0 0 460 230" role="img" aria-label="Lista de deseos Martina">
@@ -44,64 +43,71 @@ header svg{width:min(100%,460px);height:auto;display:block;margin:0 auto}
     <radialGradient id="orn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff5a6e"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#6e0717"/></radialGradient>
     <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d99a1c"/></linearGradient>
   </defs>
-  <!-- cinta -->
   <path d="M40 150 Q230 120 420 150 L410 196 Q230 168 50 196 Z" fill="#8e0b20"/>
   <path d="M40 150 Q230 120 420 150 L416 160 Q230 132 44 160 Z" fill="#c8102e"/>
   <path d="M40 150 L14 170 L50 196 Z" fill="#6e0717"/><path d="M420 150 L446 170 L410 196 Z" fill="#6e0717"/>
-  <!-- adorno izquierdo -->
   <line x1="62" y1="10" x2="62" y2="40" stroke="#f2c14e" stroke-width="2"/>
   <rect x="54" y="38" width="16" height="10" rx="2" fill="url(#gd)"/>
   <circle cx="62" cy="72" r="26" fill="url(#orn)"/>
   <path d="M38 72 Q62 62 86 72" stroke="#f2c14e" stroke-width="3" fill="none"/>
   <circle cx="54" cy="62" r="6" fill="#fff" opacity=".45"/>
-  <!-- estrella -->
-  <g transform="translate(230 52)">
+  <g id="star" transform="translate(230 52)">
+    <circle r="46" fill="transparent"/>
     <path d="M0-42 L11-13 L42-13 L17 5 L26 36 L0 18 L-26 36 L-17 5 L-42-13 L-11-13 Z" fill="url(#gd)" stroke="#fff6cc" stroke-width="2"/>
     <circle r="7" fill="#fff6cc"/>
   </g>
-  <!-- adorno derecho verde -->
   <line x1="398" y1="10" x2="398" y2="34" stroke="#f2c14e" stroke-width="2"/>
   <rect x="390" y="32" width="16" height="10" rx="2" fill="url(#gd)"/>
   <circle cx="398" cy="64" r="22" fill="#1f8a52"/>
   <path d="M378 58 Q398 50 418 58 M376 70 Q398 62 420 70" stroke="#f2c14e" stroke-width="2.5" fill="none"/>
   <circle cx="391" cy="56" r="5" fill="#fff" opacity=".45"/>
-  <!-- textos -->
   <text x="230" y="124" text-anchor="middle" font-family="'Mountains of Christmas',cursive" font-weight="700" font-size="40" fill="#fff">Lista de deseos</text>
   <text x="230" y="184" text-anchor="middle" font-family="'Mountains of Christmas',cursive" font-weight="700" font-size="40" fill="#f2c14e">Martina</text>
-  <!-- acebo -->
   <g transform="translate(338 180)"><ellipse rx="14" ry="6" transform="rotate(-25)" fill="#1f8a52"/><ellipse cx="16" rx="14" ry="6" transform="rotate(25 16 0)" fill="#17703f"/><circle cx="8" cy="-4" r="4" fill="#ff3048"/><circle cx="2" cy="1" r="4" fill="#c8102e"/></g>
 </svg>
 </header>
+<p class="sync" id="sync"></p>
 
 <style>
-.letter{background:var(--paper);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;border-top:10px solid var(--red);background-image:repeating-linear-gradient(transparent 0 46px,var(--line) 46px 47px)}
-.letter h2{margin:0 0 4px;font:700 30px/1.1 'Mountains of Christmas',cursive;color:var(--red)}
-:root[data-theme=dark] .letter h2{color:#ff6b7e}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .letter h2{color:#ff6b7e}}
+.letter{background:var(--paper);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;border-top:10px solid var(--red)}
+.letter h2{margin:0 0 4px;font:700 30px/1.1 'Mountains of Christmas',cursive;color:var(--redt)}
 .sub{margin:0 0 16px;color:var(--muted);font-size:15px}
 form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-input[type=text],input[type=tel],input[type=email]{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:light-dark(#fff,#132019);color:var(--ink);min-height:48px}
-input:focus{border-color:var(--gold)}
+input[type=text],input[type=tel],input[type=email],input[type=password],textarea{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:light-dark(#fff,#132019);color:var(--ink);min-height:48px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--gold);outline:none}
 .add{background:var(--pine);color:#fff;border:0;border-radius:14px;padding:0 20px;font-weight:800;min-height:48px}
 .pri{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
 .pri label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:40px;color:var(--ink)}
 .pri input{accent-color:var(--red)}
 .pri label:has(input:checked){border-color:var(--red);background:light-dark(#fde8eb,#3a1a20)}
 ul{list-style:none;margin:18px 0 0;padding:0}
-li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--line);animation:pop .35s ease}
+li.w{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 4px;border-bottom:1px dashed var(--line);animation:pop .35s ease}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
 .num{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
-.txt{font-weight:700;overflow-wrap:anywhere}
+.txt{font-weight:700;overflow-wrap:anywhere;padding-top:4px}
 .tag{display:block;font-weight:400;font-size:13px;color:var(--muted)}
-.tag.hi{color:var(--red);font-weight:700}
+.tag.hi{color:var(--redt);font-weight:700}
 .del{background:none;border:0;color:var(--muted);font-size:22px;width:44px;height:44px;border-radius:50%}
 .del:hover{background:light-dark(#fde8eb,#3a1a20);color:var(--red)}
+.stamp{display:flex;gap:10px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:12px;font-weight:400;font-size:14px;background:light-dark(#fff6dc,#2c2a17);border:2px dashed #d99a1c}
+.stamp svg{flex:none;width:42px;height:42px}
+.stamp b{display:block;color:light-dark(#8a5d00,#f2c14e);font-size:13px}
+.stamp.rev{background:light-dark(#eef6f0,#16281d);border-color:#1f8a52}
+.stamp.rev b{color:light-dark(#0f5a35,#7fd6a2)}
+.stamp.no{background:light-dark(#f3f0ec,#262626);border-color:var(--muted)}
+.stamp.no b{color:var(--muted)}
+.msg{font-style:italic;overflow-wrap:anywhere}
 .empty{text-align:center;color:var(--muted);padding:26px 10px 12px}
 .empty svg{width:90px;height:auto;display:block;margin:0 auto 6px}
 .count{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:right}
 .send{display:block;width:100%;margin-top:22px;padding:18px;border:0;border-radius:18px;background:linear-gradient(180deg,#e2223f,var(--red2));color:#fff;font:700 30px/1 'Mountains of Christmas',cursive;box-shadow:0 6px 0 #5e0614,0 12px 24px rgba(0,0,0,.3);transition:transform .1s}
 .send:active{transform:translateY(4px);box-shadow:0 2px 0 #5e0614}
 .send:disabled{opacity:.5;cursor:not-allowed}
+.reply{margin-top:22px;background:var(--paper);border-radius:22px;padding:clamp(18px,4vw,28px);border-top:10px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.reply h3{margin:0 0 8px;font:700 28px/1.1 'Mountains of Christmas',cursive;color:var(--redt)}
+.reply p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply .sig{margin-top:10px;font:700 22px 'Mountains of Christmas',cursive;color:var(--redt);text-align:right}
 .sent{margin-top:22px;color:#fff}
 .sent h3{font:700 24px 'Mountains of Christmas',cursive;color:var(--gold);margin:0 0 6px}
 .sent p{margin:4px 0;font-size:14px;opacity:.9}
@@ -124,6 +130,12 @@ li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-ite
   <button class="send" id="send">Enviar a Santa</button>
 </main>
 
+<section class="reply" id="reply" hidden>
+  <h3>Carta de Santa para Martina</h3>
+  <p id="replyTxt"></p>
+  <div class="sig">Santa Claus</div>
+</section>
+
 <section class="sent" id="hist" hidden>
   <h3>Cartas enviadas</h3>
   <div id="histList"></div>
@@ -134,18 +146,20 @@ li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-ite
 .ov{position:fixed;inset:0;background:rgba(5,25,15,.72);display:grid;place-items:center;padding:16px;z-index:10}
 .ov[hidden]{display:none}
 .box{background:var(--paper);color:var(--ink);border-radius:22px;max-width:480px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.5);border-top:10px solid var(--gold);max-height:92vh;overflow:auto}
-.box h3{margin:0 0 6px;font:700 30px/1.1 'Mountains of Christmas',cursive;color:var(--red)}
+.box h3{margin:0 0 6px;font:700 30px/1.1 'Mountains of Christmas',cursive;color:var(--redt)}
 .box p{margin:6px 0 12px}
 .sleigh{height:90px;position:relative;overflow:hidden;margin:4px 0 8px}
 .sleigh svg{position:absolute;top:10px;width:150px;animation:fly 2.4s ease-in-out forwards}
 @keyframes fly{from{left:-160px;transform:translateY(30px) rotate(-6deg)}to{left:110%;transform:translateY(-20px) rotate(-10deg)}}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border-radius:14px;border:0;font-weight:800;text-decoration:none;font-size:16px;padding:10px}
+.btn[hidden]{display:none}
 .wa{background:#1f8a52;color:#fff}
 .ml{background:var(--red);color:#fff}
 .cp{background:light-dark(#f4ead6,#2b3a30);color:var(--ink)}
 .cl{background:none;color:var(--muted);border:2px solid var(--line)}
 .note{font-size:13px;color:var(--muted)}
-.box label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+.err{color:var(--redt);font-weight:700;font-size:14px;min-height:1.2em;margin:8px 0 0}
+.box label.l{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
 pre{white-space:pre-wrap;background:light-dark(#fbf5e8,#132019);border-radius:12px;padding:12px;font:14px/1.5 Nunito,sans-serif;margin:8px 0;max-height:160px;overflow:auto}
 </style>
 <div class="ov" id="ovSend" hidden role="dialog" aria-modal="true" aria-labelledby="sendT">
@@ -154,102 +168,250 @@ pre{white-space:pre-wrap;background:light-dark(#fbf5e8,#132019);border-radius:12
       <svg viewBox="0 0 150 60"><path d="M20 38 Q20 22 40 22 L70 22 Q78 22 78 30 L78 38 Z" fill="#c8102e"/><path d="M14 44 L86 44 Q94 44 96 38" stroke="#f2c14e" stroke-width="3" fill="none"/><rect x="34" y="12" width="20" height="14" rx="3" fill="#1f8a52"/><rect x="42" y="12" width="4" height="14" fill="#f2c14e"/><path d="M80 30 L104 30" stroke="#8b5a2b" stroke-width="2"/><ellipse cx="116" cy="30" rx="14" ry="8" fill="#8b5a2b"/><circle cx="130" cy="22" r="6" fill="#8b5a2b"/><circle cx="135" cy="21" r="2.2" fill="#ff3048"/><path d="M128 16 l-3-7 M131 16 l3-7" stroke="#8b5a2b" stroke-width="2"/><path d="M108 36 l-2 10 M122 36 l2 10" stroke="#8b5a2b" stroke-width="2.5"/></svg>
     </div>
     <h3 id="sendT">¡Tu carta va en camino!</h3>
-    <p>Los duendes llevarán la carta de Martina al Polo Norte. Elige cómo enviarla:</p>
+    <p id="sendMsg">Los duendes ya la llevaron al Polo Norte. Santa la leerá muy pronto.</p>
     <pre id="preview"></pre>
-    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-    <a class="btn ml" id="mlBtn" href="#">Enviar por correo</a>
-    <button class="btn cp" id="cpBtn" type="button">Copiar la carta</button>
-    <p class="note" id="dest"></p>
+    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Enviar también por WhatsApp</a>
+    <a class="btn ml" id="mlBtn" href="#">Enviar también por correo</a>
     <button class="btn cl" id="closeSend" type="button">Listo</button>
   </div>
 </div>
 
-<div class="ov" id="ovCfg" hidden role="dialog" aria-modal="true" aria-labelledby="cfgT">
+<div class="ov" id="ovPin" hidden role="dialog" aria-modal="true" aria-labelledby="pinT">
   <div class="box">
-    <h3 id="cfgT">Ajustes de Santa</h3>
-    <p class="note">Aquí llegará la carta cuando Martina apriete "Enviar a Santa". Se guarda solo en este dispositivo.</p>
-    <label for="cfgWa">WhatsApp de papá o mamá</label>
-    <input type="tel" id="cfgWa" placeholder="+56 9 1234 5678" inputmode="tel">
-    <label for="cfgMail">Correo de papá o mamá</label>
-    <input type="email" id="cfgMail" placeholder="nombre@correo.cl">
-    <button class="btn wa" id="saveCfg" type="button">Guardar</button>
-    <button class="btn cl" id="closeCfg" type="button">Cancelar</button>
+    <h3 id="pinT">Entrada a la fábrica</h3>
+    <p class="note">Solo para Santa y sus ayudantes.</p>
+    <label class="l" for="pin">Clave secreta</label>
+    <input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="12">
+    <p class="err" id="pinErr"></p>
+    <button class="btn ml" id="pinOk" type="button">Entrar</button>
+    <button class="btn cl" id="pinNo" type="button">Cancelar</button>
   </div>
 </div>
 
+<style>
+#santa{position:fixed;inset:0;z-index:20;overflow:auto;background:linear-gradient(180deg,#8e0b20,#5e0614 60%,#3d040d);color:#fff}
+#santa[hidden]{display:none}
+.sw{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sh h2{margin:0;font:700 36px/1.05 'Mountains of Christmas',cursive;color:var(--gold)}
+.sh button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.sinfo{margin:6px 0 18px;opacity:.85;font-size:15px}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.card h4{margin:0 0 2px;font-size:19px;overflow-wrap:anywhere}
+.card .tag{margin-bottom:10px}
+.req{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.req legend{font-weight:800;font-size:14px;padding:0 6px;color:light-dark(#8a5d00,#f2c14e)}
+.req label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
+.req input{width:20px;height:20px;accent-color:#1f8a52;flex:none}
+.verdict{font-weight:800;font-size:14px;margin:6px 0}
+.verdict.ok{color:light-dark(#0f5a35,#7fd6a2)}.verdict.mid{color:light-dark(#8a5d00,#f2c14e)}.verdict.none{color:var(--muted)}
+.card label.l{display:block;font-weight:700;margin:10px 0 6px;font-size:14px}
+.saveAll{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--gold);color:#3d040d;font:800 18px Nunito,sans-serif;min-height:54px;margin-top:6px}
+.saved{text-align:center;color:var(--gold);font-weight:700;min-height:1.4em;margin:10px 0}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cfg label.l{margin-top:0}
+</style>
+<section id="santa" hidden aria-label="Modo Santa">
+  <div class="sw">
+    <div class="sh">
+      <h2>Fábrica de Juguetes de Santa</h2>
+      <button id="exitSanta" type="button">Salir del modo Santa</button>
+    </div>
+    <p class="sinfo" id="sinfo"></p>
+    <div id="sList"></div>
+    <div class="card">
+      <h4>Carta de Santa para Martina</h4>
+      <p class="note">Martina la verá debajo de su lista.</p>
+      <textarea id="sCarta" maxlength="1200" placeholder="Querida Martina: los duendes revisaron tu lista y…"></textarea>
+    </div>
+    <button class="saveAll" id="saveSanta" type="button">Guardar respuestas de Santa</button>
+    <p class="saved" id="saved" role="status"></p>
+    <div class="card">
+      <h4>Ajustes de la fábrica</h4>
+      <p class="note">Al enviar, Martina también podrá mandar su carta a este WhatsApp o correo.</p>
+      <div class="cfg">
+        <div><label class="l" for="cfgWa">WhatsApp de papá o mamá</label><input type="tel" id="cfgWa" placeholder="+56 9 1234 5678" inputmode="tel"></div>
+        <div><label class="l" for="cfgMail">Correo de papá o mamá</label><input type="email" id="cfgMail" placeholder="nombre@correo.cl"></div>
+        <div><label class="l" for="cfgPin">Clave del modo Santa</label><input type="text" id="cfgPin" maxlength="12" inputmode="numeric"></div>
+      </div>
+      <button class="btn wa" id="saveCfg" type="button">Guardar ajustes</button>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seal" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="#c8102e"/><circle cx="21" cy="21" r="15" fill="none" stroke="#f2c14e" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M21 9 L24 17 L32 17 L26 22 L28 30 L21 25 L14 30 L16 22 L10 17 L18 17 Z" fill="#f2c14e"/></symbol>
+  <symbol id="elf" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="#1f8a52"/><path d="M12 24 L21 8 L30 24 Z" fill="#c8102e"/><circle cx="21" cy="28" r="6" fill="#ffd9b8"/><circle cx="21" cy="8" r="2.5" fill="#fff"/></symbol>
+</svg>
+
 <script>
 {
-const K='deseosMartina',KC='deseosMartinaCfg',KH='deseosMartinaHist';
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let wishes=load(K,[]),cfg=load(KC,{wa:'',mail:''}),hist=load(KH,[]);
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P={3:'¡Lo quiero muchísimo!',2:'Lo quiero mucho',1:'Me gustaría'};
+const REQ=['Martina se portó bien este año','Cabe en el trineo de Santa','Los duendes tienen los materiales en el taller','Es un juguete seguro y aprobado por el control de calidad'];
+const LS='deseosMartina2',LSC='deseosMartinaCfg2';
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let st=lsGet(LS,{wishes:[],hist:[],carta:''});
+let cfg=lsGet(LSC,{wa:'',mail:'',pin:'1225'});
+let db=null,refL=null,refC=null,canWrite=true;
 
 // nieve
-const sn=$('snow');let h='';
-for(let i=0;i<40;i++){h+=`<i style="left:${Math.random()*100}%;--s:${3+Math.random()*5}px;--d:${7+Math.random()*9}s;--dl:-${Math.random()*14}s;--x:${-40+Math.random()*80}px"></i>`}
-sn.innerHTML=h;
+let h='';for(let i=0;i<40;i++){h+=`<i style="left:${Math.random()*100}%;--s:${3+Math.random()*5}px;--d:${7+Math.random()*9}s;--dl:-${Math.random()*14}s;--x:${-40+Math.random()*80}px"></i>`}
+$('snow').innerHTML=h;
+
+const norm=d=>({wishes:Array.isArray(d?.wishes)?d.wishes:[],hist:Array.isArray(d?.hist)?d.hist:[],carta:typeof d?.carta==='string'?d.carta:''});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const status=w=>{const n=(w.req||[]).filter(Boolean).length;return n===REQ.length?'ok':n>0?'mid':'none'};
+
+// cola de escritura: una a la vez por documento
+let qL=Promise.resolve(),qC=Promise.resolve();
+function persist(){
+  lsSet(LS,st);
+  if(!refL||!canWrite)return;
+  const snap=JSON.parse(JSON.stringify(st));
+  qL=qL.then(()=>refL.set(snap)).catch(e=>{if(e?.code==='invalid_argument'){canWrite=false;$('sync').textContent='Solo lectura: no puedes cambiar esta lista.'}else $('sync').textContent='No se pudo guardar en la nube. Se guardó en este dispositivo.'});
+  return qL;
+}
+function persistCfg(){
+  lsSet(LSC,cfg);
+  if(!refC||!canWrite)return Promise.resolve();
+  const snap={...cfg};
+  qC=qC.then(()=>refC.set(snap)).catch(()=>{});
+  return qC;
+}
+
+function stampHTML(w){
+  const s=status(w),m=w.msg?`<span class="msg">“${esc(w.msg)}”</span>`:'';
+  if(s==='ok')return `<div class="stamp"><svg><use href="#seal"/></svg><span><b>Cumple con los requisitos de fabricación de la Fábrica de Juguetes de Santa</b>${m}</span></div>`;
+  if(s==='mid')return `<div class="stamp rev"><svg><use href="#elf"/></svg><span><b>Los duendes lo están revisando en el taller</b>${m}</span></div>`;
+  return m?`<div class="stamp no"><svg><use href="#elf"/></svg><span><b>Mensaje de Santa</b>${m}</span></div>`:'';
+}
 
 function render(){
-  const ul=$('list');
-  if(!wishes.length){
-    ul.innerHTML=`<li class="empty" style="display:block;border:0"><svg viewBox="0 0 90 70" aria-hidden="true"><rect x="10" y="26" width="70" height="40" rx="4" fill="#c8102e"/><rect x="6" y="18" width="78" height="12" rx="3" fill="#e2223f"/><rect x="40" y="18" width="10" height="48" fill="#f2c14e"/><path d="M45 18 C30 2 20 12 45 18 C70 12 60 2 45 18" fill="none" stroke="#f2c14e" stroke-width="4"/></svg>Todavía no hay deseos. ¡Escribe el primero!</li>`;
-  }else{
-    ul.innerHTML=wishes.map((w,i)=>`<li><span class="num">${i+1}</span><span class="txt">${esc(w.t)}<span class="tag ${w.p==3?'hi':''}">${P[w.p]}</span></span><button class="del" data-i="${i}" aria-label="Quitar ${esc(w.t)}">×</button></li>`).join('');
-  }
-  $('count').textContent=wishes.length?`${wishes.length} ${wishes.length===1?'deseo':'deseos'} en la lista`:'';
-  $('send').disabled=!wishes.length;
-  $('hist').hidden=!hist.length;
-  $('histList').innerHTML=hist.slice(-3).reverse().map(x=>`<p>${esc(x.d)} · ${x.n} ${x.n===1?'deseo':'deseos'}</p>`).join('');
+  const ul=$('list'),W=st.wishes;
+  ul.innerHTML=!W.length
+    ?`<li class="empty"><svg viewBox="0 0 90 70" aria-hidden="true"><rect x="10" y="26" width="70" height="40" rx="4" fill="#c8102e"/><rect x="6" y="18" width="78" height="12" rx="3" fill="#e2223f"/><rect x="40" y="18" width="10" height="48" fill="#f2c14e"/><path d="M45 18 C30 2 20 12 45 18 C70 12 60 2 45 18" fill="none" stroke="#f2c14e" stroke-width="4"/></svg>Todavía no hay deseos. ¡Escribe el primero!</li>`
+    :W.map((w,i)=>`<li class="w"><span class="num">${i+1}</span><span class="txt">${esc(w.t)}<span class="tag ${w.p==3?'hi':''}">${P[w.p]||''}</span>${stampHTML(w)}</span><button class="del" data-id="${esc(w.id)}" aria-label="Quitar ${esc(w.t)}">×</button></li>`).join('');
+  $('count').textContent=W.length?`${W.length} ${W.length===1?'deseo':'deseos'} en la lista`:'';
+  $('send').disabled=!W.length;
+  $('reply').hidden=!st.carta.trim();
+  $('replyTxt').textContent=st.carta;
+  $('hist').hidden=!st.hist.length;
+  $('histList').innerHTML=st.hist.slice(-3).reverse().map(x=>`<p>${esc(x.d)} · ${esc(x.n)} ${x.n==1?'deseo':'deseos'}</p>`).join('');
+  if(!$('santa').hidden&&!santaDirty)renderSanta();
 }
 
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const t=$('w').value.trim();if(!t)return;
   const p=+document.querySelector('input[name=p]:checked').value;
-  wishes.push({t,p});save(K,wishes);$('w').value='';$('w').focus();render();
+  st.wishes.push({id:uid(),t,p,req:[],msg:''});
+  $('w').value='';$('w').focus();render();persist();
 });
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('.del');if(!b)return;
-  wishes.splice(+b.dataset.i,1);save(K,wishes);render();
+  st.wishes=st.wishes.filter(w=>w.id!==b.dataset.id);render();persist();
 });
 
 function carta(){
-  const sorted=[...wishes].sort((a,b)=>b.p-a.p);
-  return `🎄 Querido Santa:\n\nEste año me porté muy bien y me gustaría recibir:\n\n`+
-    sorted.map((w,i)=>`${i+1}. ${w.t} — ${P[w.p]}`).join('\n')+
-    `\n\n¡Gracias, Santa! Con cariño,\nMartina ⭐`;
+  const s=[...st.wishes].sort((a,b)=>b.p-a.p);
+  return `🎄 Querido Santa:\n\nEste año me porté muy bien y me gustaría recibir:\n\n`+s.map((w,i)=>`${i+1}. ${w.t} — ${P[w.p]}`).join('\n')+`\n\n¡Gracias, Santa! Con cariño,\nMartina ⭐`;
 }
-
 $('send').addEventListener('click',()=>{
   const txt=carta();
   $('preview').textContent=txt;
+  const d=new Date();
+  st.hist.push({d:d.toLocaleDateString('es-CL',{day:'numeric',month:'long'})+' '+d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),n:st.wishes.length,at:d.getTime()});
+  if(st.hist.length>30)st.hist=st.hist.slice(-30);
+  persist();render();
+  $('sendMsg').textContent=refL?'Los duendes ya la llevaron al Polo Norte. Santa la leerá muy pronto.':'Tu carta quedó guardada. Mándala por WhatsApp o correo para que llegue a Santa.';
   const num=(cfg.wa||'').replace(/\D/g,'');
   $('waBtn').href=`https://wa.me/${num}?text=${encodeURIComponent(txt)}`;
+  $('waBtn').hidden=!!refL&&!num;
   $('mlBtn').href=`mailto:${encodeURIComponent(cfg.mail||'')}?subject=${encodeURIComponent('Lista de deseos de Martina 🎅')}&body=${encodeURIComponent(txt)}`;
   $('mlBtn').hidden=!cfg.mail;
-  $('dest').textContent=(cfg.wa||cfg.mail)?`Destino: ${[cfg.wa,cfg.mail].filter(Boolean).join(' · ')}`:'Consejo: en "Ajustes para papá o mamá" puedes guardar tu WhatsApp para que la carta llegue directo a ti.';
   const sl=document.querySelector('.sleigh svg');sl.style.animation='none';void sl.offsetWidth;sl.style.animation='';
-  const d=new Date();
-  hist.push({d:d.toLocaleDateString('es-CL',{day:'numeric',month:'long'})+' '+d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),n:wishes.length});
-  save(KH,hist);render();
   $('ovSend').hidden=false;
-});
-$('cpBtn').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(carta());$('cpBtn').textContent='¡Copiada!'}
-  catch(e){$('cpBtn').textContent='Selecciona el texto de arriba para copiar'}
-  setTimeout(()=>$('cpBtn').textContent='Copiar la carta',2500);
 });
 $('closeSend').addEventListener('click',()=>$('ovSend').hidden=true);
 
-$('openCfg').addEventListener('click',()=>{$('cfgWa').value=cfg.wa;$('cfgMail').value=cfg.mail;$('ovCfg').hidden=false});
-$('closeCfg').addEventListener('click',()=>$('ovCfg').hidden=true);
-$('saveCfg').addEventListener('click',()=>{cfg={wa:$('cfgWa').value.trim(),mail:$('cfgMail').value.trim()};save(KC,cfg);$('ovCfg').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('ovSend').hidden=true;$('ovCfg').hidden=true}});
+// botón oculto: tocar la estrella 5 veces seguidas
+let taps=0,tapT=0;
+$('star').addEventListener('click',()=>{
+  clearTimeout(tapT);taps++;tapT=setTimeout(()=>taps=0,2500);
+  if(taps>=5){taps=0;$('pin').value='';$('pinErr').textContent='';$('ovPin').hidden=false;setTimeout(()=>$('pin').focus(),50)}
+});
+function tryPin(){
+  if($('pin').value.trim()===String(cfg.pin||'1225')){$('ovPin').hidden=true;openSanta()}
+  else{$('pinErr').textContent='Esa no es la clave de la fábrica.';$('pin').select()}
+}
+$('pinOk').addEventListener('click',tryPin);
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
+$('pinNo').addEventListener('click',()=>$('ovPin').hidden=true);
+
+let santaDirty=false;
+function openSanta(){santaDirty=false;renderSanta();$('cfgWa').value=cfg.wa||'';$('cfgMail').value=cfg.mail||'';$('cfgPin').value=cfg.pin||'1225';$('saved').textContent='';$('santa').hidden=false;$('santa').scrollTop=0}
+function renderSanta(){
+  const last=st.hist[st.hist.length-1];
+  $('sinfo').textContent=(last?`Última carta recibida: ${last.d}. `:'Martina todavía no ha apretado "Enviar a Santa". ')+`${st.wishes.length} ${st.wishes.length===1?'deseo':'deseos'} en la lista.`+(refL?'':' (Guardado solo en este dispositivo.)');
+  $('sList').innerHTML=!st.wishes.length?'<div class="card"><p class="note">La lista está vacía por ahora.</p></div>':st.wishes.map((w,i)=>{
+    const r=w.req||[],s=status(w);
+    return `<div class="card" data-id="${esc(w.id)}"><h4>${i+1}. ${esc(w.t)}</h4><span class="tag ${w.p==3?'hi':''}">${P[w.p]||''}</span>
+    <fieldset class="req"><legend>Requisitos de fabricación</legend>${REQ.map((q,j)=>`<label><input type="checkbox" data-j="${j}" ${r[j]?'checked':''}> ${q}</label>`).join('')}</fieldset>
+    <p class="verdict ${s}">${s==='ok'?'Cumple todos los requisitos: se fabrica ✓':s==='mid'?'En revisión en el taller':'Sin revisar'}</p>
+    <label class="l" for="m-${esc(w.id)}">Mensaje de Santa sobre este deseo</label>
+    <textarea id="m-${esc(w.id)}" maxlength="400" placeholder="Los duendes ya están pintando tu bicicleta de rojo…">${esc(w.msg)}</textarea></div>`}).join('');
+  $('sCarta').value=st.carta;
+}
+$('sList').addEventListener('change',e=>{
+  santaDirty=true;
+  const c=e.target.closest('.card');if(!c||e.target.type!=='checkbox')return;
+  const n=[...c.querySelectorAll('input[type=checkbox]')].filter(x=>x.checked).length,v=c.querySelector('.verdict');
+  v.className='verdict '+(n===REQ.length?'ok':n?'mid':'none');
+  v.textContent=n===REQ.length?'Cumple todos los requisitos: se fabrica ✓':n?'En revisión en el taller':'Sin revisar';
+});
+$('sList').addEventListener('input',()=>santaDirty=true);
+$('sCarta').addEventListener('input',()=>santaDirty=true);
+$('saveSanta').addEventListener('click',async()=>{
+  for(const c of document.querySelectorAll('#sList .card[data-id]')){
+    const w=st.wishes.find(x=>x.id===c.dataset.id);if(!w)continue;
+    w.req=[...c.querySelectorAll('input[type=checkbox]')].map(x=>x.checked);
+    w.msg=c.querySelector('textarea').value.trim();
+  }
+  st.carta=$('sCarta').value.trim();
+  santaDirty=false;render();
+  $('saved').textContent='Guardando…';
+  await persist();
+  $('saved').textContent='¡Listo! Martina ya puede ver las respuestas de Santa.';
+});
+$('saveCfg').addEventListener('click',async()=>{
+  cfg={wa:$('cfgWa').value.trim(),mail:$('cfgMail').value.trim(),pin:$('cfgPin').value.trim()||'1225'};
+  await persistCfg();$('saved').textContent='Ajustes guardados.';
+});
+$('exitSanta').addEventListener('click',()=>{$('santa').hidden=true;santaDirty=false;render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('ovSend').hidden=true;$('ovPin').hidden=true}});
 
 render();
+
+// base de datos compartida (en Claude); si no hay, queda en este dispositivo
+(async()=>{
+  try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db){$('sync').textContent='';return}
+  refL=db.doc('listas/martina');refC=db.doc('config/padres');
+  $('sync').textContent='Conectando con el Polo Norte…';
+  const timer=setTimeout(()=>{$('sync').textContent='El Polo Norte no responde todavía; puede que la lista no esté al día.'},10000);
+  let first=true;
+  refL.onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(timer);$('sync').textContent='Lista guardada en el Polo Norte'}
+    if(s.exists){st=norm(s.data());lsSet(LS,st);render()}
+    else if(first&&!s.metadata.fromCache&&st.wishes.length){persist()}
+    if(!s.metadata.fromCache)first=false;
+  },()=>{clearTimeout(timer);$('sync').textContent='Sin conexión con el Polo Norte: se guarda en este dispositivo.'});
+  refC.onSnapshot(s=>{if(s.exists){const d=s.data();cfg={wa:String(d.wa||''),mail:String(d.mail||''),pin:String(d.pin||'1225')};lsSet(LSC,cfg)}},()=>{});
+})();
 }
 </script>
 </body>
