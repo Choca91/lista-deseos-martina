@@ -239,6 +239,7 @@ pre{white-space:pre-wrap;background:light-dark(#fbf5e8,#132019);border-radius:12
   <symbol id="elf" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="#1f8a52"/><path d="M12 24 L21 8 L30 24 Z" fill="#c8102e"/><circle cx="21" cy="28" r="6" fill="#ffd9b8"/><circle cx="21" cy="8" r="2.5" fill="#fff"/></symbol>
 </svg>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -262,21 +263,24 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const status=w=>{const n=(w.req||[]).filter(Boolean).length;return n===REQ.length?'ok':n>0?'mid':'none'};
 
 // cola de escritura: una a la vez por documento
-let qL=Promise.resolve(),qC=Promise.resolve();
+// remote = {saveL(datos), saveC(datos)} cuando hay base de datos (Claude o Supabase)
+let remote=null,qL=Promise.resolve(),qC=Promise.resolve();
 function persist(){
   lsSet(LS,st);
-  if(!refL||!canWrite)return;
+  if(!remote||!canWrite)return Promise.resolve();
   const snap=JSON.parse(JSON.stringify(st));
-  qL=qL.then(()=>refL.set(snap)).catch(e=>{if(e?.code==='invalid_argument'){canWrite=false;$('sync').textContent='Solo lectura: no puedes cambiar esta lista.'}else $('sync').textContent='No se pudo guardar en la nube. Se guardó en este dispositivo.'});
+  qL=qL.then(()=>remote.saveL(snap)).then(()=>{$('sync').textContent='Lista guardada en el Polo Norte'}).catch(e=>{if(e?.code==='invalid_argument'){canWrite=false;$('sync').textContent='Solo lectura: no puedes cambiar esta lista.'}else $('sync').textContent='No se pudo guardar en la nube. Se guardó en este dispositivo.'});
   return qL;
 }
 function persistCfg(){
   lsSet(LSC,cfg);
-  if(!refC||!canWrite)return Promise.resolve();
+  if(!remote||!canWrite)return Promise.resolve();
   const snap={...cfg};
-  qC=qC.then(()=>refC.set(snap)).catch(()=>{});
+  qC=qC.then(()=>remote.saveC(snap)).catch(()=>{});
   return qC;
 }
+function applyL(d){st=norm(d);lsSet(LS,st);render()}
+function applyC(d){cfg={pin:String(d?.pin||'1225')};lsSet(LSC,cfg)}
 
 function stampHTML(w){
   const s=status(w),m=w.msg?`<span class="msg">“${esc(w.msg)}”</span>`:'';
@@ -322,7 +326,7 @@ $('send').addEventListener('click',()=>{
   st.hist.push({d:d.toLocaleDateString('es-CL',{day:'numeric',month:'long'})+' '+d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),n:st.wishes.length,at:d.getTime()});
   if(st.hist.length>30)st.hist=st.hist.slice(-30);
   persist();render();
-  $('sendMsg').textContent=refL?'Los duendes ya la llevaron al Polo Norte. Santa la leerá muy pronto.':'Tu carta quedó guardada. Santa la leerá muy pronto.';
+  $('sendMsg').textContent=remote?'Los duendes ya la llevaron al Polo Norte. Santa la leerá muy pronto.':'Tu carta quedó guardada. Santa la leerá muy pronto.';
   const sl=document.querySelector('.sleigh svg');sl.style.animation='none';void sl.offsetWidth;sl.style.animation='';
   $('ovSend').hidden=false;
 });
@@ -346,7 +350,7 @@ let santaDirty=false;
 function openSanta(){santaDirty=false;renderSanta();$('cfgPin').value=cfg.pin||'1225';$('saved').textContent='';$('santa').hidden=false;$('santa').scrollTop=0}
 function renderSanta(){
   const last=st.hist[st.hist.length-1];
-  $('sinfo').textContent=(last?`Última carta recibida: ${last.d}. `:'Martina todavía no ha apretado "Enviar a Santa". ')+`${st.wishes.length} ${st.wishes.length===1?'deseo':'deseos'} en la lista.`+(refL?'':' (Guardado solo en este dispositivo.)');
+  $('sinfo').textContent=(last?`Última carta recibida: ${last.d}. `:'Martina todavía no ha apretado "Enviar a Santa". ')+`${st.wishes.length} ${st.wishes.length===1?'deseo':'deseos'} en la lista.`+(remote?'':' (Guardado solo en este dispositivo.)');
   $('sList').innerHTML=!st.wishes.length?'<div class="card"><p class="note">La lista está vacía por ahora.</p></div>':st.wishes.map((w,i)=>{
     const r=w.req||[],s=status(w);
     return `<div class="card" data-id="${esc(w.id)}"><h4>${i+1}. ${esc(w.t)}</h4><span class="tag ${w.p==3?'hi':''}">${P[w.p]||''}</span>
@@ -386,21 +390,54 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('ovSend').hidden=
 
 render();
 
-// base de datos compartida (en Claude); si no hay, queda en este dispositivo
-(async()=>{
-  try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
-  if(!db){$('sync').textContent='';return}
+// base de datos: en Claude usa su base de datos; fuera de Claude (GitHub Pages) usa Supabase
+const SB_URL='https://nuzkxuagjaucpzdftrdu.supabase.co';
+const SB_KEY='sb_publishable_Voj_0OfN6807at__BRrn6g_ieWLXUtW';
+function initClaude(db){
   refL=db.doc('listas/martina');refC=db.doc('config/padres');
+  remote={saveL:d=>refL.set(d),saveC:d=>refC.set(d)};
   $('sync').textContent='Conectando con el Polo Norte…';
   const timer=setTimeout(()=>{$('sync').textContent='El Polo Norte no responde todavía; puede que la lista no esté al día.'},10000);
   let first=true;
   refL.onSnapshot(s=>{
     if(!s.metadata.fromCache){clearTimeout(timer);$('sync').textContent='Lista guardada en el Polo Norte'}
-    if(s.exists){st=norm(s.data());lsSet(LS,st);render()}
-    else if(first&&!s.metadata.fromCache&&st.wishes.length){persist()}
+    if(s.exists)applyL(s.data());
+    else if(first&&!s.metadata.fromCache&&st.wishes.length)persist();
     if(!s.metadata.fromCache)first=false;
   },()=>{clearTimeout(timer);$('sync').textContent='Sin conexión con el Polo Norte: se guarda en este dispositivo.'});
-  refC.onSnapshot(s=>{if(s.exists){const d=s.data();cfg={pin:String(d.pin||'1225')};lsSet(LSC,cfg)}},()=>{});
+  refC.onSnapshot(s=>{if(s.exists)applyC(s.data())},()=>{});
+}
+async function initSupabase(){
+  if(!window.supabase?.createClient){$('sync').textContent='Sin conexión con el Polo Norte: se guarda en este dispositivo.';return}
+  const sb=window.supabase.createClient(SB_URL,SB_KEY);
+  const up=(id,datos)=>sb.from('listas').upsert({id,datos,actualizado:new Date().toISOString()}).then(r=>{if(r.error)throw r.error});
+  $('sync').textContent='Conectando con el Polo Norte…';
+  const timer=setTimeout(()=>{$('sync').textContent='El Polo Norte no responde todavía; puede que la lista no esté al día.'},10000);
+  try{
+    const {data,error}=await sb.from('listas').select('id,datos').in('id',['martina','config']);
+    if(error)throw error;
+    clearTimeout(timer);
+    remote={saveL:d=>up('martina',d),saveC:d=>up('config',d)};
+    const L=data.find(r=>r.id==='martina'),C=data.find(r=>r.id==='config');
+    if(C)applyC(C.datos);
+    if(L)applyL(L.datos);else if(st.wishes.length)persist();
+    $('sync').textContent='Lista guardada en el Polo Norte';
+    sb.channel('listas-cambios').on('postgres_changes',{event:'*',schema:'public',table:'listas'},p=>{
+      const r=p.new;if(!r||!r.id)return;
+      if(r.id==='martina'&&!santaDirty)applyL(r.datos);
+      if(r.id==='config')applyC(r.datos);
+    }).subscribe();
+  }catch(e){
+    clearTimeout(timer);console.error(e);
+    $('sync').textContent='Sin conexión con el Polo Norte: se guarda en este dispositivo.';
+  }
+}
+(async()=>{
+  if(window.claude?.use){
+    try{db=await window.claude.use('db')}catch(e){db=null}
+    if(db){initClaude(db);return}
+  }
+  initSupabase();
 })();
 }
 </script>
