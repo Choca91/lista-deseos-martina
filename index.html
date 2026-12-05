@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de deseos Martina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, cálida, infantil pero ordenada
+   IDEA: una carta a Santa escrita en papel nevado, sellada con lacre rojo
+   PICTURE: logo de estrella y adorno + la lista misma como carta
+   COLOUR and TYPE: rojo navidad, verde pino, dorado; Mountains of Christmas + Nunito
+   LAYOUT: logo arriba, carta al centro (una columna), botón grande Enviar a Santa */
+:root{color-scheme:light dark;--red:#c8102e;--red2:#8e0b20;--pine:#0f5a35;--pine2:#093d24;--gold:#f2c14e;--paper:light-dark(#fffdf7,#1d2a22);--ink:light-dark(#2a1a12,#f6efe2);--muted:light-dark(#6b5a4e,#c9bfae);--line:light-dark(#efe3cf,#2f4237)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse at top,#16784a 0%,var(--pine) 40%,var(--pine2) 100%)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translate(var(--x),105vh)}}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:24px 16px 60px}
+.top{display:flex;justify-content:flex-end}
+.gear{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+header{text-align:center;color:#fff;margin:4px 0 18px}
+header svg{width:min(100%,460px);height:auto;display:block;margin:0 auto}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+<div class="top"><button class="gear" id="openCfg">Ajustes para papá o mamá</button></div>
+
+<header>
+<svg viewBox="0 0 460 230" role="img" aria-label="Lista de deseos Martina">
+  <defs>
+    <radialGradient id="orn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff5a6e"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#6e0717"/></radialGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d99a1c"/></linearGradient>
+  </defs>
+  <!-- cinta -->
+  <path d="M40 150 Q230 120 420 150 L410 196 Q230 168 50 196 Z" fill="#8e0b20"/>
+  <path d="M40 150 Q230 120 420 150 L416 160 Q230 132 44 160 Z" fill="#c8102e"/>
+  <path d="M40 150 L14 170 L50 196 Z" fill="#6e0717"/><path d="M420 150 L446 170 L410 196 Z" fill="#6e0717"/>
+  <!-- adorno izquierdo -->
+  <line x1="62" y1="10" x2="62" y2="40" stroke="#f2c14e" stroke-width="2"/>
+  <rect x="54" y="38" width="16" height="10" rx="2" fill="url(#gd)"/>
+  <circle cx="62" cy="72" r="26" fill="url(#orn)"/>
+  <path d="M38 72 Q62 62 86 72" stroke="#f2c14e" stroke-width="3" fill="none"/>
+  <circle cx="54" cy="62" r="6" fill="#fff" opacity=".45"/>
+  <!-- estrella -->
+  <g transform="translate(230 52)">
+    <path d="M0-42 L11-13 L42-13 L17 5 L26 36 L0 18 L-26 36 L-17 5 L-42-13 L-11-13 Z" fill="url(#gd)" stroke="#fff6cc" stroke-width="2"/>
+    <circle r="7" fill="#fff6cc"/>
+  </g>
+  <!-- adorno derecho verde -->
+  <line x1="398" y1="10" x2="398" y2="34" stroke="#f2c14e" stroke-width="2"/>
+  <rect x="390" y="32" width="16" height="10" rx="2" fill="url(#gd)"/>
+  <circle cx="398" cy="64" r="22" fill="#1f8a52"/>
+  <path d="M378 58 Q398 50 418 58 M376 70 Q398 62 420 70" stroke="#f2c14e" stroke-width="2.5" fill="none"/>
+  <circle cx="391" cy="56" r="5" fill="#fff" opacity=".45"/>
+  <!-- textos -->
+  <text x="230" y="124" text-anchor="middle" font-family="'Mountains of Christmas',cursive" font-weight="700" font-size="40" fill="#fff">Lista de deseos</text>
+  <text x="230" y="184" text-anchor="middle" font-family="'Mountains of Christmas',cursive" font-weight="700" font-size="40" fill="#f2c14e">Martina</text>
+  <!-- acebo -->
+  <g transform="translate(338 180)"><ellipse rx="14" ry="6" transform="rotate(-25)" fill="#1f8a52"/><ellipse cx="16" rx="14" ry="6" transform="rotate(25 16 0)" fill="#17703f"/><circle cx="8" cy="-4" r="4" fill="#ff3048"/><circle cx="2" cy="1" r="4" fill="#c8102e"/></g>
+</svg>
+</header>
+
+<style>
+.letter{background:var(--paper);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;border-top:10px solid var(--red);background-image:repeating-linear-gradient(transparent 0 46px,var(--line) 46px 47px)}
+.letter h2{margin:0 0 4px;font:700 30px/1.1 'Mountains of Christmas',cursive;color:var(--red)}
+:root[data-theme=dark] .letter h2{color:#ff6b7e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .letter h2{color:#ff6b7e}}
+.sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:light-dark(#fff,#132019);color:var(--ink);min-height:48px}
+input:focus{border-color:var(--gold)}
+.add{background:var(--pine);color:#fff;border:0;border-radius:14px;padding:0 20px;font-weight:800;min-height:48px}
+.pri{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
+.pri label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:40px;color:var(--ink)}
+.pri input{accent-color:var(--red)}
+.pri label:has(input:checked){border-color:var(--red);background:light-dark(#fde8eb,#3a1a20)}
+ul{list-style:none;margin:18px 0 0;padding:0}
+li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--line);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.num{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.txt{font-weight:700;overflow-wrap:anywhere}
+.tag{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.tag.hi{color:var(--red);font-weight:700}
+.del{background:none;border:0;color:var(--muted);font-size:22px;width:44px;height:44px;border-radius:50%}
+.del:hover{background:light-dark(#fde8eb,#3a1a20);color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px 12px}
+.empty svg{width:90px;height:auto;display:block;margin:0 auto 6px}
+.count{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:right}
+.send{display:block;width:100%;margin-top:22px;padding:18px;border:0;border-radius:18px;background:linear-gradient(180deg,#e2223f,var(--red2));color:#fff;font:700 30px/1 'Mountains of Christmas',cursive;box-shadow:0 6px 0 #5e0614,0 12px 24px rgba(0,0,0,.3);transition:transform .1s}
+.send:active{transform:translateY(4px);box-shadow:0 2px 0 #5e0614}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.sent{margin-top:22px;color:#fff}
+.sent h3{font:700 24px 'Mountains of Christmas',cursive;color:var(--gold);margin:0 0 6px}
+.sent p{margin:4px 0;font-size:14px;opacity:.9}
+</style>
+<main class="letter">
+  <h2>Querido Santa:</h2>
+  <p class="sub">Este año me porté muy bien y me gustaría recibir…</p>
+  <form id="f">
+    <input type="text" id="w" maxlength="80" placeholder="Escribe un deseo, por ejemplo: una bicicleta" aria-label="Nuevo deseo" autocomplete="off">
+    <button class="add" type="submit">Agregar</button>
+    <div class="pri" role="radiogroup" aria-label="Cuánto lo quieres">
+      ¿Cuánto lo quieres?
+      <label><input type="radio" name="p" value="3" checked> ¡Muchísimo!</label>
+      <label><input type="radio" name="p" value="2"> Mucho</label>
+      <label><input type="radio" name="p" value="1"> Me gustaría</label>
+    </div>
+  </form>
+  <ul id="list"></ul>
+  <p class="count" id="count"></p>
+  <button class="send" id="send">Enviar a Santa</button>
+</main>
+
+<section class="sent" id="hist" hidden>
+  <h3>Cartas enviadas</h3>
+  <div id="histList"></div>
+</section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(5,25,15,.72);display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.box{background:var(--paper);color:var(--ink);border-radius:22px;max-width:480px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.5);border-top:10px solid var(--gold);max-height:92vh;overflow:auto}
+.box h3{margin:0 0 6px;font:700 30px/1.1 'Mountains of Christmas',cursive;color:var(--red)}
+.box p{margin:6px 0 12px}
+.sleigh{height:90px;position:relative;overflow:hidden;margin:4px 0 8px}
+.sleigh svg{position:absolute;top:10px;width:150px;animation:fly 2.4s ease-in-out forwards}
+@keyframes fly{from{left:-160px;transform:translateY(30px) rotate(-6deg)}to{left:110%;transform:translateY(-20px) rotate(-10deg)}}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border-radius:14px;border:0;font-weight:800;text-decoration:none;font-size:16px;padding:10px}
+.wa{background:#1f8a52;color:#fff}
+.ml{background:var(--red);color:#fff}
+.cp{background:light-dark(#f4ead6,#2b3a30);color:var(--ink)}
+.cl{background:none;color:var(--muted);border:2px solid var(--line)}
+.note{font-size:13px;color:var(--muted)}
+.box label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+pre{white-space:pre-wrap;background:light-dark(#fbf5e8,#132019);border-radius:12px;padding:12px;font:14px/1.5 Nunito,sans-serif;margin:8px 0;max-height:160px;overflow:auto}
+</style>
+<div class="ov" id="ovSend" hidden role="dialog" aria-modal="true" aria-labelledby="sendT">
+  <div class="box">
+    <div class="sleigh" aria-hidden="true">
+      <svg viewBox="0 0 150 60"><path d="M20 38 Q20 22 40 22 L70 22 Q78 22 78 30 L78 38 Z" fill="#c8102e"/><path d="M14 44 L86 44 Q94 44 96 38" stroke="#f2c14e" stroke-width="3" fill="none"/><rect x="34" y="12" width="20" height="14" rx="3" fill="#1f8a52"/><rect x="42" y="12" width="4" height="14" fill="#f2c14e"/><path d="M80 30 L104 30" stroke="#8b5a2b" stroke-width="2"/><ellipse cx="116" cy="30" rx="14" ry="8" fill="#8b5a2b"/><circle cx="130" cy="22" r="6" fill="#8b5a2b"/><circle cx="135" cy="21" r="2.2" fill="#ff3048"/><path d="M128 16 l-3-7 M131 16 l3-7" stroke="#8b5a2b" stroke-width="2"/><path d="M108 36 l-2 10 M122 36 l2 10" stroke="#8b5a2b" stroke-width="2.5"/></svg>
+    </div>
+    <h3 id="sendT">¡Tu carta va en camino!</h3>
+    <p>Los duendes llevarán la carta de Martina al Polo Norte. Elige cómo enviarla:</p>
+    <pre id="preview"></pre>
+    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <a class="btn ml" id="mlBtn" href="#">Enviar por correo</a>
+    <button class="btn cp" id="cpBtn" type="button">Copiar la carta</button>
+    <p class="note" id="dest"></p>
+    <button class="btn cl" id="closeSend" type="button">Listo</button>
+  </div>
+</div>
+
+<div class="ov" id="ovCfg" hidden role="dialog" aria-modal="true" aria-labelledby="cfgT">
+  <div class="box">
+    <h3 id="cfgT">Ajustes de Santa</h3>
+    <p class="note">Aquí llegará la carta cuando Martina apriete "Enviar a Santa". Se guarda solo en este dispositivo.</p>
+    <label for="cfgWa">WhatsApp de papá o mamá</label>
+    <input type="tel" id="cfgWa" placeholder="+56 9 1234 5678" inputmode="tel">
+    <label for="cfgMail">Correo de papá o mamá</label>
+    <input type="email" id="cfgMail" placeholder="nombre@correo.cl">
+    <button class="btn wa" id="saveCfg" type="button">Guardar</button>
+    <button class="btn cl" id="closeCfg" type="button">Cancelar</button>
+  </div>
+</div>
+
+<script>
+{
+const K='deseosMartina',KC='deseosMartinaCfg',KH='deseosMartinaHist';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let wishes=load(K,[]),cfg=load(KC,{wa:'',mail:''}),hist=load(KH,[]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={3:'¡Lo quiero muchísimo!',2:'Lo quiero mucho',1:'Me gustaría'};
+
+// nieve
+const sn=$('snow');let h='';
+for(let i=0;i<40;i++){h+=`<i style="left:${Math.random()*100}%;--s:${3+Math.random()*5}px;--d:${7+Math.random()*9}s;--dl:-${Math.random()*14}s;--x:${-40+Math.random()*80}px"></i>`}
+sn.innerHTML=h;
+
+function render(){
+  const ul=$('list');
+  if(!wishes.length){
+    ul.innerHTML=`<li class="empty" style="display:block;border:0"><svg viewBox="0 0 90 70" aria-hidden="true"><rect x="10" y="26" width="70" height="40" rx="4" fill="#c8102e"/><rect x="6" y="18" width="78" height="12" rx="3" fill="#e2223f"/><rect x="40" y="18" width="10" height="48" fill="#f2c14e"/><path d="M45 18 C30 2 20 12 45 18 C70 12 60 2 45 18" fill="none" stroke="#f2c14e" stroke-width="4"/></svg>Todavía no hay deseos. ¡Escribe el primero!</li>`;
+  }else{
+    ul.innerHTML=wishes.map((w,i)=>`<li><span class="num">${i+1}</span><span class="txt">${esc(w.t)}<span class="tag ${w.p==3?'hi':''}">${P[w.p]}</span></span><button class="del" data-i="${i}" aria-label="Quitar ${esc(w.t)}">×</button></li>`).join('');
+  }
+  $('count').textContent=wishes.length?`${wishes.length} ${wishes.length===1?'deseo':'deseos'} en la lista`:'';
+  $('send').disabled=!wishes.length;
+  $('hist').hidden=!hist.length;
+  $('histList').innerHTML=hist.slice(-3).reverse().map(x=>`<p>${esc(x.d)} · ${x.n} ${x.n===1?'deseo':'deseos'}</p>`).join('');
+}
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('w').value.trim();if(!t)return;
+  const p=+document.querySelector('input[name=p]:checked').value;
+  wishes.push({t,p});save(K,wishes);$('w').value='';$('w').focus();render();
+});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('.del');if(!b)return;
+  wishes.splice(+b.dataset.i,1);save(K,wishes);render();
+});
+
+function carta(){
+  const sorted=[...wishes].sort((a,b)=>b.p-a.p);
+  return `🎄 Querido Santa:\n\nEste año me porté muy bien y me gustaría recibir:\n\n`+
+    sorted.map((w,i)=>`${i+1}. ${w.t} — ${P[w.p]}`).join('\n')+
+    `\n\n¡Gracias, Santa! Con cariño,\nMartina ⭐`;
+}
+
+$('send').addEventListener('click',()=>{
+  const txt=carta();
+  $('preview').textContent=txt;
+  const num=(cfg.wa||'').replace(/\D/g,'');
+  $('waBtn').href=`https://wa.me/${num}?text=${encodeURIComponent(txt)}`;
+  $('mlBtn').href=`mailto:${encodeURIComponent(cfg.mail||'')}?subject=${encodeURIComponent('Lista de deseos de Martina 🎅')}&body=${encodeURIComponent(txt)}`;
+  $('mlBtn').hidden=!cfg.mail;
+  $('dest').textContent=(cfg.wa||cfg.mail)?`Destino: ${[cfg.wa,cfg.mail].filter(Boolean).join(' · ')}`:'Consejo: en "Ajustes para papá o mamá" puedes guardar tu WhatsApp para que la carta llegue directo a ti.';
+  const sl=document.querySelector('.sleigh svg');sl.style.animation='none';void sl.offsetWidth;sl.style.animation='';
+  const d=new Date();
+  hist.push({d:d.toLocaleDateString('es-CL',{day:'numeric',month:'long'})+' '+d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),n:wishes.length});
+  save(KH,hist);render();
+  $('ovSend').hidden=false;
+});
+$('cpBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(carta());$('cpBtn').textContent='¡Copiada!'}
+  catch(e){$('cpBtn').textContent='Selecciona el texto de arriba para copiar'}
+  setTimeout(()=>$('cpBtn').textContent='Copiar la carta',2500);
+});
+$('closeSend').addEventListener('click',()=>$('ovSend').hidden=true);
+
+$('openCfg').addEventListener('click',()=>{$('cfgWa').value=cfg.wa;$('cfgMail').value=cfg.mail;$('ovCfg').hidden=false});
+$('closeCfg').addEventListener('click',()=>$('ovCfg').hidden=true);
+$('saveCfg').addEventListener('click',()=>{cfg={wa:$('cfgWa').value.trim(),mail:$('cfgMail').value.trim()};save(KC,cfg);$('ovCfg').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('ovSend').hidden=true;$('ovCfg').hidden=true}});
+
+render();
+}
+</script>
+</body>
+</html>
